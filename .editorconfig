@@ -2,10 +2,6 @@
 ## Actual settings
 ##
 
-[*.{cs,razor}]
-# Editor hint only; Roslyn does not enforce it.
-max_line_length = 132
-
 [*.cs]
 # Organize usings
 csharp_using_directive_placement = outside_namespace
@@ -19,7 +15,7 @@ csharp_prefer_system_threading_lock = true
 csharp_style_namespace_declarations = file_scoped:error
 csharp_style_prefer_method_group_conversion = true:suggestion
 csharp_style_prefer_primary_constructors = true
-csharp_style_prefer_top_level_statements = true:silent
+csharp_style_prefer_top_level_statements = false:warning
 
 # Expression-bodied members
 csharp_style_expression_bodied_accessors = when_on_single_line:suggestion
@@ -710,6 +706,12 @@ dotnet_diagnostic.IDE0290.severity = none
 # .ToList() is just fine
 dotnet_diagnostic.IDE0305.severity = none
 
+# Async method without awaits can be made synchronous (replaces CS1998, which was removed from the compiler in .NET 10)
+dotnet_diagnostic.IDE0390.severity = warning
+
+# Same as IDE0390, for overrides and interface implementations
+dotnet_diagnostic.IDE0391.severity = warning
+
 ##
 ## StyleCop.Analyzers
 ##
@@ -805,8 +807,3 @@ dotnet_diagnostic.ORLEANS0005.severity = none
 
 # No alias nagging please
 dotnet_diagnostic.ORLEANS0010.severity = none
-
-# EF Core migrations are generated.
-[**/Migrations/*.cs]
-generated_code = true
-

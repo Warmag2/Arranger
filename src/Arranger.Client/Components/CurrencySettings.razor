@@ -11,9 +11,9 @@
         .ToList();
 }
 
-@* Rebuilt after each save attempt, so that refused values go back to the snapshot, and when the base currency changes,
-   because the combo box reads its value only once. *@
-<section @key="(attempts, Snapshot.BaseCurrency)">
+@* Rebuilt after each save attempt, so that refused or cancelled values go back to the snapshot even though the
+   parameters stay the same, and the add box is cleared. *@
+<section @key="attempts">
     <h2>
         Currencies
     </h2>
